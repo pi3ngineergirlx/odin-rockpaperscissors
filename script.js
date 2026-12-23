@@ -19,3 +19,26 @@ function getComputerChoice() {
 }
 
 getComputerChoice();
+
+// get human choice
+function getHumanChoice() {
+    let humanChoice = prompt('enter r(rock), p(paper), or s(scissors)')
+    if (humanChoice === 'r') {
+        console.log("you select: rock");
+        return "rock"
+    }
+    else if (humanChoice === 'p') {
+        console.log("you select: paper");
+        return "paper";
+    }
+    else if (humanChoice === 's') {
+        console.log("you select: scissors");
+        return "s";
+    }
+    else {
+        console.log("invalid input: please enter r, p, or s");
+        return "invalid input";
+    }
+}
+
+getHumanChoice();
