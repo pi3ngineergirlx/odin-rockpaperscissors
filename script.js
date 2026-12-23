@@ -42,3 +42,7 @@ function getHumanChoice() {
 }
 
 getHumanChoice();
+
+// declare score variables
+let computerScore = 0;
+let humanScore = 0;
