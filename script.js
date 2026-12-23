@@ -18,11 +18,10 @@ function getComputerChoice() {
   }
 }
 
-getComputerChoice();
-
 // get human choice
 function getHumanChoice() {
     let humanChoice = prompt('enter r(rock), p(paper), or s(scissors)')
+    if (humanChoice) humanChoice = humanChoice.toLowerCase().trim();
     if (humanChoice === 'r') {
         console.log("you select: rock");
         return "rock"
@@ -41,8 +40,6 @@ function getHumanChoice() {
     }
 }
 
-getHumanChoice();
-
 // declare score variables
 let computerScore = 0;
 let humanScore = 0;
@@ -56,6 +53,9 @@ const winningRules = {
 
 // play a game with 5 rounds
 function playGame() {
+      computerScore = 0;
+      humanScore = 0;
+      
     // play a single round
     function playRound(humanChoice, computerChoice) {
         humanChoice = humanChoice.toLowerCase();
@@ -76,10 +76,14 @@ function playGame() {
         }
     }
 
-// run a single round
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
-
-playRound(humanSelection, computerSelection);
-console.log(`Score -> You: ${humanScore} | Computer: ${computerScore}`);
+    // loop over 5 rounds
+    for (let round = 1; round <= 5; round++) {
+        console.log(`--- Round ${round} ---`);
+        const humanSelection = getHumanChoice();
+        const computerSelection = getComputerChoice();
+        console.log(playRound(humanSelection, computerSelection));
+        console.log(`Score -> You: ${humanScore} | Computer: ${computerScore}`);
+  }
 }
+
+playGame();
